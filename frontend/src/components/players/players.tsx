@@ -17,7 +17,21 @@ export const PlayerList = () => {
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
 
-  const load = () => getPlayers().then(setPlayers).catch(console.error);
+  const load = () => {
+    getPlayers()
+      .then(data => {
+        if (Array.isArray(data)) {
+          setPlayers(data);
+        } else {
+          console.error("Expected array from getPlayers, got:", typeof data);
+          setPlayers([]);
+        }
+      })
+      .catch(err => {
+        console.error("Failed to load players:", err);
+        setPlayers([]);
+      });
+  };
   useEffect(() => { load(); }, []);
 
   const handleCreate = async () => {

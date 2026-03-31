@@ -17,7 +17,7 @@ interface StopButtonProps {
 const StopButton = ({
   setPlaying, setText,
   whitePlayerId, blackPlayerId,
-  sessionId, onGameEnd
+  sessionId: _sessionId, onGameEnd
 }: StopButtonProps) => {
   const dispatch = useDispatch();
   const game = gameSelect();

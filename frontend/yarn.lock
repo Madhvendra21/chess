@@ -825,10 +825,10 @@
   resolved "https://registry.npmjs.org/@badrap/result/-/result-0.3.1.tgz"
   integrity sha512-ECvpsyZYknoRD0peG1K+UkX5llld3TyK1Ot9Cq2epSoWK19nyzpGKVl98sadSmohu5wHNuiDl+Ex9SVdcIjiFg==
 
-"@esbuild/win32-x64@0.25.8":
+"@esbuild/darwin-x64@0.25.8":
   version "0.25.8"
-  resolved "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.8.tgz"
-  integrity sha512-cn3Yr7+OaaZq1c+2pe+8yxC8E144SReCQjN6/2ynubzYjvyqZjTXfQJpAcQpsdJq3My7XADANiYGHoFC69pLQw==
+  resolved "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.25.8.tgz"
+  integrity sha512-Vh2gLxxHnuoQ+GjPNvDSDRpoBCUzY4Pu0kBqMBDlK4fuWbKgGtmDIeEC081xi26PPjn+1tct+Bh8FjyLlw1Zlg==
 
 "@eslint-community/eslint-utils@^4.2.0", "@eslint-community/eslint-utils@^4.7.0":
   version "4.7.0"
@@ -1129,15 +1129,10 @@
     estree-walker "^2.0.2"
     picomatch "^4.0.2"
 
-"@rollup/rollup-win32-x64-gnu@4.59.0":
+"@rollup/rollup-darwin-x64@4.59.0":
   version "4.59.0"
-  resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.59.0.tgz"
-  integrity sha512-laBkYlSS1n2L8fSo1thDNGrCTQMmxjYY5G0WFWjFFYZkKPjsMBsgJfGf4TLxXrF6RyhI60L8TMOjBMvXiTcxeA==
-
-"@rollup/rollup-win32-x64-msvc@4.59.0":
-  version "4.59.0"
-  resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.59.0.tgz"
-  integrity sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA==
+  resolved "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.59.0.tgz"
+  integrity sha512-ZW2KkwlS4lwTv7ZVsYDiARfFCnSGhzYPdiOU4IM2fDbL+QGlyAbjgSFuqNRbSthybLbIJ915UtZBtmuLrQAT/w==
 
 "@standard-schema/spec@^1.0.0":
   version "1.0.0"
@@ -2272,6 +2267,11 @@ fs.realpath@^1.0.0:
   resolved "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz"
   integrity sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==
 
+fsevents@~2.3.2, fsevents@~2.3.3:
+  version "2.3.3"
+  resolved "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz"
+  integrity sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==
+
 function-bind@^1.1.2:
   version "1.1.2"
   resolved "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz"
@@ -2818,10 +2818,10 @@ kokopu-react@^3.3.0:
   dependencies:
     htmlparser2 "^9.1.0"
 
-kokopu@^4.9.1:
-  version "4.12.1"
-  resolved "https://registry.npmjs.org/kokopu/-/kokopu-4.12.1.tgz"
-  integrity sha512-67zeDGMGRw7j/XhOTOQ4yKTLqfKyHwwPo1HfGhzcOd1mslmkUGEcf3ejQuv6Tvh2ORwZWAtnjsLwrk3PIgCl7w==
+kokopu@^4.13.1, kokopu@^4.9.1:
+  version "4.13.1"
+  resolved "https://registry.npmjs.org/kokopu/-/kokopu-4.13.1.tgz"
+  integrity sha512-dpliAiYPFMWrAub6LVhTj7rd2Mk0qWS+fNlU3DcQZc28HzDCoUdF9+YpTg1x98LvmjH87MX3+MAIK0fVMKsPPA==
 
 leven@^3.1.0:
   version "3.1.0"
@@ -2976,6 +2976,11 @@ natural-compare@^1.4.0:
   version "1.4.0"
   resolved "https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz"
   integrity sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==
+
+nblas@^2.1.11:
+  version "2.1.13"
+  resolved "https://registry.npmjs.org/nblas/-/nblas-2.1.13.tgz"
+  integrity sha512-LsnxQIUhMToa3+J/B5t799pXYKKskmfyMwmpDf6BS/MY46tzViZd/Bixc4fl5CEizbWJ/huaj4k0Vojv112MEQ==
 
 node-fetch@~2.6.1:
   version "2.6.13"
