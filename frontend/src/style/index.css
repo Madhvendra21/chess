@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #120d06;
+  color: #f0e8d5;
+  font-family: 'Crimson Text', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { width: 100%; height: 100%; }
+
+:root {
+  --wood-dark:   #120d06;
+  --wood-mid:    #1c1208;
+  --wood-light:  #2a1a08;
+  --wood-accent: #3d2a14;
+  --gold:        #D4A96A;
+  --gold-dim:    #8B5E3C;
+  --gold-bright: #f0d49a;
+  --cream:       #f0e8d5;
+  --cream-dim:   #c8b99a;
+  --cream-muted: #9a8a72;
+  --cream-faint: #5a4a32;
+  --win:         #a8c97a;
+  --loss:        #c97a7a;
+}
+
+/* Bootstrap overrides */
+.bg-dark { background: var(--wood-dark) !important; }
+
+.btn-dark {
+  background: var(--wood-mid) !important;
+  border-color: rgba(212,169,106,0.25) !important;
+  color: var(--cream) !important;
+  font-family: 'Crimson Text', Georgia, serif !important;
+  font-size: 15px !important;
+  letter-spacing: 0.5px;
+  border-radius: 0 !important;
+  transition: all 0.2s ease !important;
+}
+.btn-dark:hover, .btn-outline-light:hover {
+  background: var(--wood-accent) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold) !important;
+}
+.btn-outline-light {
+  border-color: rgba(212,169,106,0.15) !important;
+  color: var(--cream-dim) !important;
+  font-family: 'Crimson Text', Georgia, serif !important;
+  border-radius: 0 !important;
+}
+.dropdown-menu {
+  background: var(--wood-mid) !important;
+  border: 1px solid rgba(212,169,106,0.2) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6) !important;
+}
+.dropdown-item {
+  color: var(--cream) !important;
+  font-family: 'Crimson Text', Georgia, serif !important;
+  font-size: 15px !important;
+}
+.dropdown-item:hover {
+  background: var(--wood-accent) !important;
+  color: var(--gold) !important;
+}
+.dropdown-toggle::after { border-top-color: var(--gold-dim) !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--wood-dark); }
+::-webkit-scrollbar-thumb { background: var(--wood-accent); }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+/* Kokopu */
+.kokopu-Chessboard { border: 2px solid rgba(212,169,106,0.2) !important; }

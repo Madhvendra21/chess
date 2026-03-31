@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { margin:0; padding:0; background:#0f0f0f; font-family: Georgia, 'Times New Roman', serif; color:#e8e4d9; }
+  .wrapper { max-width:600px; margin:0 auto; background:#0f0f0f; }
+  .header { background:#141414; border-bottom:1px solid #c9a84c; padding:40px 32px 32px; text-align:center; }
+  .header h1 { margin:0 0 4px; font-size:13px; letter-spacing:4px; text-transform:uppercase; color:#c9a84c; font-weight:400; }
+  .matchup { font-size:26px; margin:16px 0 8px; color:#e8e4d9; }
+  .result-badge { display:inline-block; padding:6px 20px; border:1px solid #c9a84c; color:#c9a84c; font-size:18px; letter-spacing:2px; margin-top:8px; }
+  .body { padding:32px; }
+  .greeting { font-size:15px; color:#a09a8e; margin-bottom:24px; line-height:1.6; }
+  .greeting strong { color:#e8e4d9; }
+  .section-title { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#c9a84c; margin:28px 0 12px; }
+  .elo-row { display:flex; gap:16px; }
+  .elo-card { flex:1; background:#1a1a1a; border:1px solid #2a2a2a; padding:16px; text-align:center; }
+  .elo-card .label { font-size:11px; color:#7a7670; letter-spacing:2px; text-transform:uppercase; }
+  .elo-card .value { font-size:28px; color:#e8e4d9; margin:4px 0; }
+  .elo-card .delta { font-size:13px; }
+  .delta-pos { color:#4caf7d; }
+  .delta-neg { color:#c94c4c; }
+  .delta-neu { color:#7a7670; }
+  .stats-row { display:flex; gap:12px; margin-top:12px; }
+  .stat { flex:1; background:#1a1a1a; border:1px solid #2a2a2a; padding:14px; text-align:center; }
+  .stat .s-val { font-size:22px; color:#e8e4d9; }
+  .stat .s-lbl { font-size:11px; color:#7a7670; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+  .moments { margin-top:12px; }
+  .moment { display:flex; align-items:center; gap:12px; padding:10px 14px; border-left:3px solid #2a2a2a; margin-bottom:6px; background:#141414; }
+  .moment.blunder { border-left-color:#c94c4c; }
+  .moment.good    { border-left-color:#4caf7d; }
+  .moment-badge { font-size:10px; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; }
+  .moment.blunder .moment-badge { color:#c94c4c; background:rgba(201,76,76,0.1); }
+  .moment.good    .moment-badge { color:#4caf7d; background:rgba(76,175,125,0.1); }
+  .moment-move { font-size:15px; color:#e8e4d9; font-family: monospace; }
+  .moment-eval { font-size:12px; color:#7a7670; margin-left:auto; }
+  .cta { text-align:center; margin:32px 0 8px; }
+  .cta a { display:inline-block; padding:14px 36px; background:#c9a84c; color:#0f0f0f; text-decoration:none; font-size:13px; letter-spacing:2px; text-transform:uppercase; font-family: Georgia, serif; }
+  .footer { border-top:1px solid #1e1e1e; padding:24px 32px; text-align:center; font-size:11px; color:#3a3632; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <h1>Game Report</h1>
+    <div class="matchup">{{ white_name }} vs {{ black_name }}</div>
+    <div class="result-badge">{{ result }}</div>
+  </div>
+
+  <div class="body">
+
+    <p class="greeting">
+      Hello <strong>{{ player_name }}</strong>,<br>
+      You played as <strong>{{ color | title }}</strong> against
+      <strong>{{ opponent_name }}</strong>. Here's how it went.
+    </p>
+
+    <div class="section-title">ELO</div>
+    <div class="elo-row">
+      <div class="elo-card">
+        <div class="label">Before</div>
+        <div class="value">{{ elo_before }}</div>
+      </div>
+      <div class="elo-card">
+        <div class="label">After</div>
+        <div class="value">{{ elo_after }}</div>
+        <div class="delta
+          {% if elo_delta.startswith('+') %}delta-pos
+          {% elif elo_delta.startswith('-') %}delta-neg
+          {% else %}delta-neu{% endif %}">
+          {{ elo_delta }}
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Accuracy</div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="s-val">{{ white_accuracy }}%</div>
+        <div class="s-lbl">{{ white_name }} accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="s-val">{{ black_accuracy }}%</div>
+        <div class="s-lbl">{{ black_name }} accuracy</div>
+      </div>
+    </div>
+
+    {% if key_moments %}
+    <div class="section-title">Key Moments</div>
+    <div class="moments">
+      {% for m in key_moments %}
+      <div class="moment {{ m.type }}">
+        <span class="moment-badge">{{ m.type }}</span>
+        <span class="moment-move">{{ m.move_number }}. {{ m.san }}</span>
+        <span class="moment-eval">{{ m.color | title }} — eval {{ m.eval_after }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="cta">
+      <a href="{{ frontend_url }}/games/{{ game_id }}">View Full Analysis</a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Chess Monitor &mdash; Office Chess Tracking System
+  </div>
+
+</div>
+</body>
+</html>
